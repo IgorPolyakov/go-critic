@@ -632,7 +632,13 @@ func argOrder(m dsl.Matcher) {
 		`strings.TrimSuffix($lit, $s)`,
 		`bytes.TrimSuffix($lit, $s)`,
 		`strings.Split($lit, $s)`,
-		`bytes.Split($lit, $s)`).
+		`bytes.Split($lit, $s)`,
+		`strings.SplitN($lit, $s, $_)`,
+		`bytes.SplitN($lit, $s, $_)`,
+		`strings.SplitAfter($lit, $s)`,
+		`bytes.SplitAfter($lit, $s)`,
+		`strings.SplitAfterN($lit, $s, $_)`,
+		`bytes.SplitAfterN($lit, $s, $_)`).
 		Where((m["lit"].Const || m["lit"].ConstSlice) &&
 			!(m["s"].Const || m["s"].ConstSlice) &&
 			!m["lit"].Node.Is(`Ident`)).

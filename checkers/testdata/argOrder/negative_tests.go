@@ -13,6 +13,12 @@ func nonConstArgs(s1, s2 string, b1, b2 []byte) {
 	x := byte('x')
 	_ = bytes.HasPrefix([]byte{x}, b1)
 	_ = bytes.HasPrefix([]byte(s1), b1)
+	_ = strings.SplitN(s1, s2, 2)
+	_ = bytes.SplitN(b1, b2, 2)
+	_ = strings.SplitAfter(s1, s2)
+	_ = bytes.SplitAfter(b1, b2)
+	_ = strings.SplitAfterN(s1, s2, 2)
+	_ = bytes.SplitAfterN(b1, b2, 2)
 }
 
 func constOnlyArgs() {
@@ -27,6 +33,12 @@ func constOnlyArgs() {
 	_ = bytes.TrimSuffix([]byte{}, []byte(":"))
 	_ = strings.Split("", "/")
 	_ = bytes.Split([]byte{}, []byte("/"))
+	_ = strings.SplitN("a/b", "/", 2)
+	_ = bytes.SplitN([]byte("a/b"), []byte("/"), 2)
+	_ = strings.SplitAfter("a/b", "/")
+	_ = bytes.SplitAfter([]byte("a/b"), []byte("/"))
+	_ = strings.SplitAfterN("a/b", "/", 2)
+	_ = bytes.SplitAfterN([]byte("a/b"), []byte("/"), 2)
 }
 
 func properArgsOrder(s string, b []byte) {
@@ -41,6 +53,12 @@ func properArgsOrder(s string, b []byte) {
 	_ = bytes.TrimSuffix(b, []byte(":"))
 	_ = strings.Split(s, "/")
 	_ = bytes.Split(b, []byte("/"))
+	_ = strings.SplitN(s, "/", 2)
+	_ = bytes.SplitN(b, []byte("/"), 2)
+	_ = strings.SplitAfter(s, "/")
+	_ = bytes.SplitAfter(b, []byte("/"))
+	_ = strings.SplitAfterN(s, "/", 2)
+	_ = bytes.SplitAfterN(b, []byte("/"), 2)
 }
 
 func trimSuffix() {

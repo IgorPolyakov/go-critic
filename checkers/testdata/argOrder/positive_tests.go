@@ -33,6 +33,18 @@ func badArgOrder(s string, b []byte) {
 	_ = strings.Split("/", s)
 	/*! []byte("/") and b arguments order looks reversed */
 	_ = bytes.Split([]byte("/"), b)
+	/*! "/" and s arguments order looks reversed */
+	_ = strings.SplitN("/", s, 2)
+	/*! []byte("/") and b arguments order looks reversed */
+	_ = bytes.SplitN([]byte("/"), b, 2)
+	/*! "/" and s arguments order looks reversed */
+	_ = strings.SplitAfter("/", s)
+	/*! []byte("/") and b arguments order looks reversed */
+	_ = bytes.SplitAfter([]byte("/"), b)
+	/*! "/" and s arguments order looks reversed */
+	_ = strings.SplitAfterN("/", s, 2)
+	/*! []byte("/") and b arguments order looks reversed */
+	_ = bytes.SplitAfterN([]byte("/"), b, 2)
 }
 
 func argubleCases(s string) {
